@@ -45,7 +45,7 @@ export const summaryCardsData = [
   {
     id: 4,
     title: 'Revenue',
-    value: '$542,800',
+    value: '$5428',
     change: '+18.4% vs last month',
     changeType: 'positive',
     iconName: 'AttachMoney',

@@ -1,13 +1,38 @@
 import React from 'react';
-import { Grid } from '@mui/material';
+import { Box } from '@mui/material';
 import SummaryCard from './SummaryCard';
 import { summaryCardsData } from '../../data/mockData';
 
+/**
+ * 100% Full-Width Summary Cards Component using CSS Flexbox
+ * - Desktop (900px+): Exactly 4 in a row (flex: 1 1 calc(25% - gap))
+ * - Mobile & Small Devices (<900px): Exactly 2 in a row (flex: 1 1 calc(50% - gap))
+ * - Equal height & uniform flex sizing for all cards
+ */
 const SummaryCardsGrid = () => {
   return (
-    <Grid container spacing={3}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: { xs: 1.5, sm: 2, md: 2.5 },
+        width: '100%',
+        alignItems: 'stretch',
+      }}
+    >
       {summaryCardsData.map((card) => (
-        <Grid item xs={12} sm={6} md={3} key={card.id}>
+        <Box
+          key={card.id}
+          sx={{
+            flex: {
+              xs: '1 1 calc(50% - 12px)',
+              sm: '1 1 calc(50% - 16px)',
+              md: '1 1 calc(25% - 20px)',
+            },
+            minWidth: 0,
+            display: 'flex',
+          }}
+        >
           <SummaryCard
             title={card.title}
             value={card.value}
@@ -16,9 +41,9 @@ const SummaryCardsGrid = () => {
             color={card.color}
             backgroundColor={card.backgroundColor}
           />
-        </Grid>
+        </Box>
       ))}
-    </Grid>
+    </Box>
   );
 };
 
