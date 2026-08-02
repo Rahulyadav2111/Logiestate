@@ -27,9 +27,9 @@ const DashboardPage = () => {
           <Typography
             variant="h4"
             component="h1"
+            color="text.primary"
             sx={{
               fontWeight: 800,
-              color: '#1A1817',
               letterSpacing: '-0.03em',
               mb: 0.5,
               fontSize: { xs: '1.5rem', sm: '1.85rem' },
@@ -39,8 +39,8 @@ const DashboardPage = () => {
           </Typography>
           <Typography
             variant="body2"
+            color="text.secondary"
             sx={{
-              color: '#6E6A67',
               fontSize: { xs: '0.85rem', sm: '0.92rem' },
               fontWeight: 500,
             }}
@@ -62,15 +62,15 @@ const DashboardPage = () => {
             startIcon={<FileDownloadOutlinedIcon sx={{ fontSize: 18 }} />}
             sx={{
               flex: { xs: 1, sm: 'initial' },
-              borderColor: 'rgba(0, 0, 0, 0.12)',
-              color: '#1A1817',
-              backgroundColor: '#FFFFFF',
+              borderColor: 'divider',
+              color: 'text.primary',
+              bgcolor: 'background.paper',
               px: 2.2,
               py: 1,
               fontWeight: 600,
               '&:hover': {
-                borderColor: 'rgba(0, 0, 0, 0.22)',
-                backgroundColor: '#FAFAF8',
+                borderColor: 'text.secondary',
+                bgcolor: 'action.hover',
               },
             }}
           >
@@ -82,14 +82,9 @@ const DashboardPage = () => {
             startIcon={<AddIcon sx={{ fontSize: 18 }} />}
             sx={{
               flex: { xs: 1, sm: 'initial' },
-              backgroundColor: '#1A1817',
-              color: '#FFFFFF',
               px: 2.5,
               py: 1,
               fontWeight: 600,
-              '&:hover': {
-                backgroundColor: '#0F0E0D',
-              },
             }}
           >
             New Shipment

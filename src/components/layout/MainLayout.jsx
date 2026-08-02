@@ -22,7 +22,7 @@ const MainLayout = ({ children, activeTab, onTabChange }) => {
       sx={{
         display: 'flex',
         minHeight: '100vh',
-        backgroundColor: '#F7F6F4',
+        bgcolor: 'background.default',
         width: '100%',
         overflowX: 'hidden',
       }}

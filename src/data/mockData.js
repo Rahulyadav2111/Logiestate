@@ -19,8 +19,8 @@ export const summaryCardsData = [
     change: '+12% this month',
     changeType: 'positive',
     iconName: 'Apartment',
-    color: '#1A1817',
-    backgroundColor: '#F0EFEA',
+    color: 'primary.main',
+    backgroundColor: 'action.hover',
   },
   {
     id: 2,
@@ -29,8 +29,8 @@ export const summaryCardsData = [
     change: '8 in transit today',
     changeType: 'neutral',
     iconName: 'LocalShipping',
-    color: '#3B5249',
-    backgroundColor: '#EBF0ED',
+    color: 'success.main',
+    backgroundColor: 'success.light',
   },
   {
     id: 3,
@@ -39,8 +39,8 @@ export const summaryCardsData = [
     change: '+84 new this month',
     changeType: 'positive',
     iconName: 'PeopleAlt',
-    color: '#5E5752',
-    backgroundColor: '#F2EFE9',
+    color: 'secondary.main',
+    backgroundColor: 'action.selected',
   },
   {
     id: 4,
@@ -49,8 +49,8 @@ export const summaryCardsData = [
     change: '+18.4% vs last month',
     changeType: 'positive',
     iconName: 'AttachMoney',
-    color: '#8C6D46',
-    backgroundColor: '#F5EFE6',
+    color: 'warning.main',
+    backgroundColor: 'warning.light',
   },
 ];
 
@@ -137,8 +137,8 @@ export const recentActivitiesData = [
     description: 'Skyline Industrial Park — assigned to Marcus Vance.',
     time: '10m ago',
     iconName: 'LocalShipping',
-    color: '#1A1817',
-    backgroundColor: '#F0EFEA',
+    color: 'primary.main',
+    backgroundColor: 'action.hover',
   },
   {
     id: 2,
@@ -146,8 +146,8 @@ export const recentActivitiesData = [
     description: 'Harbor Logistics Hub renewed at $28,000/mo.',
     time: '1h ago',
     iconName: 'Description',
-    color: '#5E5752',
-    backgroundColor: '#F2EFE9',
+    color: 'secondary.main',
+    backgroundColor: 'action.selected',
   },
   {
     id: 3,
@@ -155,8 +155,8 @@ export const recentActivitiesData = [
     description: 'Valley Warehouse Complex HVAC systems cleared.',
     time: '3h ago',
     iconName: 'Build',
-    color: '#8C6D46',
-    backgroundColor: '#F5EFE6',
+    color: 'warning.main',
+    backgroundColor: 'warning.light',
   },
   {
     id: 4,
@@ -164,8 +164,8 @@ export const recentActivitiesData = [
     description: 'Apex Global Freight Corp registered an account.',
     time: '5h ago',
     iconName: 'PersonAdd',
-    color: '#1A1817',
-    backgroundColor: '#F0EFEA',
+    color: 'primary.main',
+    backgroundColor: 'action.hover',
   },
   {
     id: 5,
@@ -173,8 +173,8 @@ export const recentActivitiesData = [
     description: 'Atlantic Cold Storage Hub received on schedule.',
     time: '1d ago',
     iconName: 'CheckCircle',
-    color: '#3B5249',
-    backgroundColor: '#EBF0ED',
+    color: 'success.main',
+    backgroundColor: 'success.light',
   },
 ];
 
@@ -184,53 +184,63 @@ export const getStatusChipProps = (status) => {
     case 'Leased':
       return {
         label: status,
+        color: 'primary',
+        variant: 'outlined',
         sx: {
-          backgroundColor: '#F0EFEA',
-          color: '#1A1817',
           fontWeight: 600,
           border: 'none',
+          bgcolor: 'action.hover',
+          color: 'primary.main',
         },
       };
     case 'In Transit':
     case 'Scheduled':
       return {
         label: status,
+        color: 'info',
+        variant: 'outlined',
         sx: {
-          backgroundColor: '#F5F5F5',
-          color: '#4A4A4A',
           fontWeight: 600,
           border: 'none',
+          bgcolor: 'info.light',
+          color: 'info.main',
         },
       };
     case 'Delivered':
       return {
         label: status,
+        color: 'success',
+        variant: 'outlined',
         sx: {
-          backgroundColor: '#EBF0ED',
-          color: '#2D4A3E',
           fontWeight: 600,
           border: 'none',
+          bgcolor: 'success.light',
+          color: 'success.main',
         },
       };
     case 'Maintenance':
     case 'Delayed':
       return {
         label: status,
+        color: 'warning',
+        variant: 'outlined',
         sx: {
-          backgroundColor: '#F7EFE5',
-          color: '#8C6D46',
           fontWeight: 600,
           border: 'none',
+          bgcolor: 'warning.light',
+          color: 'warning.main',
         },
       };
     default:
       return {
         label: status,
+        color: 'default',
+        variant: 'outlined',
         sx: {
-          backgroundColor: '#F5F5F5',
-          color: '#616161',
           fontWeight: 600,
           border: 'none',
+          bgcolor: 'action.hover',
+          color: 'text.secondary',
         },
       };
   }

@@ -15,10 +15,10 @@ export const PropertiesPage = () => {
         sx={{ mb: 4 }}
       >
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700, color: '#1A1817', mb: 0.4 }}>
+          <Typography variant="h4" color="text.primary" sx={{ fontWeight: 700, mb: 0.4 }}>
             Properties Management
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6E6A67' }}>
+          <Typography variant="body2" color="text.secondary">
             Manage and inspect your real estate logistics portfolio
           </Typography>
         </Box>
@@ -26,10 +26,6 @@ export const PropertiesPage = () => {
           variant="contained"
           color="primary"
           startIcon={<AddIcon />}
-          sx={{
-            backgroundColor: '#1A1817',
-            '&:hover': { backgroundColor: '#0F0E0D' },
-          }}
         >
           Add Property
         </Button>
@@ -50,10 +46,10 @@ export const ShipmentsPage = () => {
         sx={{ mb: 4 }}
       >
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700, color: '#1A1817', mb: 0.4 }}>
+          <Typography variant="h4" color="text.primary" sx={{ fontWeight: 700, mb: 0.4 }}>
             Shipments &amp; Fleet
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6E6A67' }}>
+          <Typography variant="body2" color="text.secondary">
             Track active driver freight and schedule new deliveries
           </Typography>
         </Box>
@@ -61,10 +57,6 @@ export const ShipmentsPage = () => {
           variant="contained"
           color="primary"
           startIcon={<AddIcon />}
-          sx={{
-            backgroundColor: '#1A1817',
-            '&:hover': { backgroundColor: '#0F0E0D' },
-          }}
         >
           Schedule Shipment
         </Button>
@@ -85,10 +77,10 @@ export const CustomersPage = () => {
         sx={{ mb: 4 }}
       >
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700, color: '#1A1817', mb: 0.4 }}>
+          <Typography variant="h4" color="text.primary" sx={{ fontWeight: 700, mb: 0.4 }}>
             Customer Directory
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6E6A67' }}>
+          <Typography variant="body2" color="text.secondary">
             Manage corporate shipping clients and leasing accounts
           </Typography>
         </Box>
@@ -96,20 +88,16 @@ export const CustomersPage = () => {
           variant="contained"
           color="primary"
           startIcon={<AddIcon />}
-          sx={{
-            backgroundColor: '#1A1817',
-            '&:hover': { backgroundColor: '#0F0E0D' },
-          }}
         >
           New Customer
         </Button>
       </Stack>
-      <Card sx={{ p: 4, textAlign: 'center', borderRadius: '12px' }}>
+      <Card sx={{ p: 4, textAlign: 'center', borderRadius: 3 }}>
         <CardContent>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: '#1A1817', mb: 1 }}>
+          <Typography variant="h6" color="text.primary" sx={{ fontWeight: 700, mb: 1 }}>
             1,840 Registered Corporate Customers
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6E6A67', maxWidth: 480, mx: 'auto', lineHeight: 1.6 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 480, mx: 'auto', lineHeight: 1.6 }}>
             All customer leasing agreements and shipment accounts are synced across your logistics network.
           </Typography>
         </CardContent>
@@ -121,19 +109,19 @@ export const CustomersPage = () => {
 export const SettingsPage = () => {
   return (
     <Box sx={{ pb: 6, width: '100%' }}>
-      <Typography variant="h4" sx={{ fontWeight: 700, color: '#1A1817', mb: 0.4 }}>
+      <Typography variant="h4" color="text.primary" sx={{ fontWeight: 700, mb: 0.4 }}>
         Dashboard Settings
       </Typography>
-      <Typography variant="body2" sx={{ color: '#6E6A67', mb: 4 }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
         Configure theme preferences, notifications, and company profile
       </Typography>
-      <Card sx={{ p: 3, borderRadius: '12px', maxWidth: 600 }}>
+      <Card sx={{ p: 3, borderRadius: 3, maxWidth: 600 }}>
         <CardContent>
-          <Typography variant="h6" sx={{ fontWeight: 700, mb: 1, color: '#1A1817' }}>
+          <Typography variant="h6" color="text.primary" sx={{ fontWeight: 700, mb: 1 }}>
             System Configuration
           </Typography>
-          <Typography variant="body2" sx={{ color: '#6E6A67', lineHeight: 1.6 }}>
-            Current Theme: Editorial Real Estate (#FFFFFF paper with #1A1817 Graphite Black primary color, #8C827A Taupe accents, and 12px organic rounded cards).
+          <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+            Current Theme: Editorial Real Estate (MUI Paper background with Graphite Black primary color, Taupe accents, and organic rounded cards).
           </Typography>
         </CardContent>
       </Card>

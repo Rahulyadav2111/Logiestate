@@ -8,7 +8,7 @@ import IconRenderer from '../common/IconRenderer';
  * Fully responsive for mobile & small devices (2 in a row) and desktop (4 in a row):
  * - Equal height and uniform sizing across all cards in the grid
  */
-const SummaryCard = ({ title, value, change, iconName, color = '#1A1817', backgroundColor = '#F0EFEA' }) => {
+const SummaryCard = ({ title, value, change, iconName, color = 'primary.main', backgroundColor = 'action.hover' }) => {
   return (
     <Card
       elevation={0}
@@ -18,14 +18,15 @@ const SummaryCard = ({ title, value, change, iconName, color = '#1A1817', backgr
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        borderRadius: '12px',
-        backgroundColor: '#FFFFFF',
-        border: '1px solid rgba(0, 0, 0, 0.06)',
+        borderRadius: 3,
+        bgcolor: 'background.paper',
+        border: 1,
+        borderColor: 'divider',
         transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
         '&:hover': {
           transform: 'translateY(-2px)',
-          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.04)',
-          borderColor: 'rgba(0, 0, 0, 0.14)',
+          boxShadow: 2,
+          borderColor: 'text.secondary',
         },
       }}
     >
@@ -50,9 +51,9 @@ const SummaryCard = ({ title, value, change, iconName, color = '#1A1817', backgr
             <Typography
               variant="body2"
               noWrap
+              color="text.secondary"
               sx={{
                 fontWeight: 600,
-                color: '#6E6A67',
                 fontSize: { xs: '0.66rem', sm: '0.72rem', md: '0.75rem' },
                 mb: 0.6,
                 letterSpacing: '0.03em',
@@ -63,9 +64,9 @@ const SummaryCard = ({ title, value, change, iconName, color = '#1A1817', backgr
             </Typography>
             <Typography
               variant="h4"
+              color="text.primary"
               sx={{
                 fontWeight: 800,
-                color: '#1A1817',
                 fontSize: { xs: '1.2rem', sm: '1.45rem', md: '1.85rem' },
                 lineHeight: 1.15,
                 letterSpacing: '-0.03em',
@@ -81,7 +82,7 @@ const SummaryCard = ({ title, value, change, iconName, color = '#1A1817', backgr
               width: { xs: 32, sm: 38, md: 42 },
               height: { xs: 32, sm: 38, md: 42 },
               borderRadius: { xs: '8px', sm: '10px' },
-              backgroundColor: backgroundColor,
+              bgcolor: backgroundColor,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -99,16 +100,17 @@ const SummaryCard = ({ title, value, change, iconName, color = '#1A1817', backgr
           spacing={0.5}
           sx={{
             pt: { xs: 1.2, sm: 1.5 },
-            borderTop: '1px solid rgba(0, 0, 0, 0.05)',
+            borderTop: 1,
+            borderColor: 'divider',
           }}
         >
-          <TrendingUpIcon sx={{ fontSize: { xs: '0.85rem', sm: '0.95rem', md: '1rem' }, color: '#3B5249' }} />
+          <TrendingUpIcon sx={{ fontSize: { xs: '0.85rem', sm: '0.95rem', md: '1rem' }, color: 'success.main' }} />
           <Typography
             variant="caption"
             noWrap
+            color="success.main"
             sx={{
               fontWeight: 600,
-              color: '#3B5249',
               fontSize: { xs: '0.68rem', sm: '0.74rem', md: '0.78rem' },
             }}
           >

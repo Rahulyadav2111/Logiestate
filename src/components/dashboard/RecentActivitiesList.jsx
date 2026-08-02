@@ -24,31 +24,31 @@ const RecentActivitiesList = () => {
     <Card
       elevation={0}
       sx={{
-        borderRadius: '12px',
-        backgroundColor: '#FFFFFF',
-        border: '1px solid rgba(0, 0, 0, 0.06)',
+        borderRadius: 3,
+        bgcolor: 'background.paper',
+        border: 1,
+        borderColor: 'divider',
         width: '100%',
       }}
     >
       <CardContent sx={{ p: 3, pb: 2 }}>
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Box>
-            <Typography variant="h6" sx={{ fontWeight: 700, color: '#1A1817', lineHeight: 1.25 }}>
+            <Typography variant="h6" color="text.primary" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
               Live System Activity Feed
             </Typography>
-            <Typography variant="body2" sx={{ color: '#6E6A67', fontSize: '0.8rem', mt: 0.3 }}>
+            <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.8rem', mt: 0.3 }}>
               Real-time audit logs, property leasing renewals, and freight dispatch alerts
             </Typography>
           </Box>
           <Chip
             label="Live Sync"
             size="small"
+            color="primary"
+            variant="outlined"
             sx={{
               fontWeight: 600,
               fontSize: '0.72rem',
-              backgroundColor: '#F0EFEA',
-              color: '#2C2A29',
-              border: 'none',
               px: 0.8,
               height: 24,
             }}
@@ -64,10 +64,10 @@ const RecentActivitiesList = () => {
                 sx={{
                   py: 1.8,
                   px: 1.5,
-                  borderRadius: '8px',
+                  borderRadius: 2,
                   transition: 'background-color 0.15s ease',
                   '&:hover': {
-                    backgroundColor: '#FAFAF8',
+                    bgcolor: 'action.hover',
                   },
                 }}
               >
@@ -77,11 +77,11 @@ const RecentActivitiesList = () => {
                       width: 34,
                       height: 34,
                       borderRadius: '8px',
-                      backgroundColor: activity.backgroundColor || '#F0EFEA',
+                      bgcolor: activity.backgroundColor || 'action.hover',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: activity.color || '#2C2A29',
+                      color: activity.color || 'text.primary',
                     }}
                   >
                     <IconRenderer iconName={activity.iconName} sx={{ fontSize: 18 }} />
@@ -90,13 +90,13 @@ const RecentActivitiesList = () => {
                 <ListItemText
                   primary={
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
-                      <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#1A1817', fontSize: '0.88rem' }}>
+                      <Typography variant="subtitle2" color="text.primary" sx={{ fontWeight: 600, fontSize: '0.88rem' }}>
                         {activity.title}
                       </Typography>
                       <Typography
                         variant="caption"
+                        color="text.secondary"
                         sx={{
-                          color: '#8A8580',
                           fontWeight: 600,
                           fontSize: '0.76rem',
                           flexShrink: 0,
@@ -110,8 +110,8 @@ const RecentActivitiesList = () => {
                   secondary={
                     <Typography
                       variant="body2"
+                      color="text.secondary"
                       sx={{
-                        color: '#6E6A67',
                         mt: 0.4,
                         fontSize: '0.82rem',
                         lineHeight: 1.4,
@@ -123,7 +123,7 @@ const RecentActivitiesList = () => {
                 />
               </ListItem>
               {index < recentActivitiesData.length - 1 && (
-                <Divider component="li" sx={{ borderColor: 'rgba(0, 0, 0, 0.05)' }} />
+                <Divider component="li" sx={{ borderColor: 'divider' }} />
               )}
             </React.Fragment>
           ))}

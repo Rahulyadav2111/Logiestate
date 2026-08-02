@@ -23,19 +23,20 @@ const RecentShipmentsTable = () => {
     <Card
       elevation={0}
       sx={{
-        borderRadius: '12px',
-        backgroundColor: '#FFFFFF',
-        border: '1px solid rgba(0, 0, 0, 0.06)',
+        borderRadius: 3,
+        bgcolor: 'background.paper',
+        border: 1,
+        borderColor: 'divider',
         width: '100%',
       }}
     >
       <CardContent sx={{ p: 3, pb: 2 }}>
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Box>
-            <Typography variant="h6" sx={{ fontWeight: 700, color: '#1A1817', lineHeight: 1.25 }}>
+            <Typography variant="h6" color="text.primary" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
               Recent Shipments &amp; Active Fleet
             </Typography>
-            <Typography variant="body2" sx={{ color: '#6E6A67', fontSize: '0.8rem', mt: 0.3 }}>
+            <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.8rem', mt: 0.3 }}>
               Active freight routes, driver assignments, and live delivery status across regions
             </Typography>
           </Box>
@@ -43,11 +44,11 @@ const RecentShipmentsTable = () => {
             size="small"
             endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
             sx={{
-              color: '#1A1817',
+              color: 'text.primary',
               fontWeight: 600,
               fontSize: '0.82rem',
               px: 2,
-              '&:hover': { backgroundColor: '#F7F6F4' },
+              '&:hover': { bgcolor: 'action.hover' },
             }}
           >
             All Shipments
@@ -76,16 +77,16 @@ const RecentShipmentsTable = () => {
                     '&:last-child td, &:last-child th': { border: 0 },
                     transition: 'background-color 0.15s ease',
                     '&:hover': {
-                      backgroundColor: '#FAFAF8',
+                      bgcolor: 'action.hover',
                     },
                   }}
                 >
                   <TableCell component="th" scope="row">
                     <Typography
                       variant="subtitle2"
+                      color="text.primary"
                       sx={{
                         fontWeight: 600,
-                        color: '#1A1817',
                         fontFamily: 'monospace',
                         fontSize: '0.84rem',
                       }}
@@ -94,7 +95,7 @@ const RecentShipmentsTable = () => {
                     </Typography>
                   </TableCell>
                   <TableCell>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: '#1A1817', fontSize: '0.88rem' }}>
+                    <Typography variant="body2" color="text.primary" sx={{ fontWeight: 600, fontSize: '0.88rem' }}>
                       {row.property}
                     </Typography>
                   </TableCell>
@@ -107,15 +108,16 @@ const RecentShipmentsTable = () => {
                           width: 30,
                           height: 30,
                           fontSize: '0.75rem',
-                          bgcolor: '#EBE9E4',
-                          color: '#1A1817',
+                          bgcolor: 'action.selected',
+                          color: 'text.primary',
                           fontWeight: 600,
-                          border: '1px solid rgba(0, 0, 0, 0.08)',
+                          border: 1,
+                          borderColor: 'divider',
                         }}
                       >
                         {row.driver.charAt(0)}
                       </Avatar>
-                      <Typography variant="body2" sx={{ color: '#1A1817', fontWeight: 600, fontSize: '0.86rem' }}>
+                      <Typography variant="body2" color="text.primary" sx={{ fontWeight: 600, fontSize: '0.86rem' }}>
                         {row.driver}
                       </Typography>
                     </Stack>
@@ -123,6 +125,8 @@ const RecentShipmentsTable = () => {
                   <TableCell align="right">
                     <Chip
                       label={chipProps.label}
+                      color={chipProps.color}
+                      variant={chipProps.variant}
                       sx={{
                         ...chipProps.sx,
                         height: 26,

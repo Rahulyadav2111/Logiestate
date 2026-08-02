@@ -33,8 +33,9 @@ const Sidebar = ({
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
-        backgroundColor: '#FFFFFF',
-        borderRight: '1px solid rgba(0, 0, 0, 0.06)',
+        bgcolor: 'background.paper',
+        borderRight: 1,
+        borderColor: 'divider',
       }}
     >
       <Toolbar sx={{ minHeight: { xs: 64, md: 72 } }} />
@@ -42,9 +43,9 @@ const Sidebar = ({
       <Box sx={{ px: 2.5, pt: 2.5, pb: 1 }}>
         <Typography
           variant="caption"
+          color="text.secondary"
           sx={{
             px: 1,
-            color: '#8A8580',
             fontWeight: 600,
             fontSize: '0.68rem',
             letterSpacing: '0.04em',
@@ -71,20 +72,20 @@ const Sidebar = ({
                 }}
                 selected={isActive}
                 sx={{
-                  borderRadius: '8px',
+                  borderRadius: 2,
                   py: 1,
                   px: 1.8,
                   transition: 'background-color 0.15s ease, color 0.15s ease',
-                  backgroundColor: isActive ? '#F2EFE9' : 'transparent',
-                  color: isActive ? '#1A1817' : '#6E6A67',
+                  bgcolor: isActive ? 'action.selected' : 'transparent',
+                  color: isActive ? 'text.primary' : 'text.secondary',
                   '&:hover': {
-                    backgroundColor: isActive ? '#EBE8E2' : '#F7F6F4',
-                    color: '#1A1817',
+                    bgcolor: isActive ? 'action.selected' : 'action.hover',
+                    color: 'text.primary',
                   },
                   '&.Mui-selected': {
-                    backgroundColor: '#F2EFE9',
+                    bgcolor: 'action.selected',
                     '&:hover': {
-                      backgroundColor: '#EBE8E2',
+                      bgcolor: 'action.hover',
                     },
                   },
                 }}
@@ -92,7 +93,7 @@ const Sidebar = ({
                 <ListItemIcon
                   sx={{
                     minWidth: 34,
-                    color: isActive ? '#1A1817' : '#6E6A67',
+                    color: isActive ? 'text.primary' : 'text.secondary',
                   }}
                 >
                   <IconRenderer iconName={item.iconName} sx={{ fontSize: 19 }} />
@@ -111,15 +112,16 @@ const Sidebar = ({
         })}
       </List>
 
-      <Divider sx={{ my: 1, borderColor: 'rgba(0, 0, 0, 0.06)' }} />
+      <Divider sx={{ my: 1, borderColor: 'divider' }} />
 
       <Box
         sx={{
           p: 2,
           m: 1.5,
           borderRadius: '10px',
-          backgroundColor: '#F7F6F4',
-          border: '1px solid rgba(0, 0, 0, 0.05)',
+          bgcolor: 'background.default',
+          border: 1,
+          borderColor: 'divider',
         }}
       >
         <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 0.5 }}>
@@ -128,14 +130,14 @@ const Sidebar = ({
               width: 7,
               height: 7,
               borderRadius: '50%',
-              backgroundColor: '#3B5249',
+              bgcolor: 'success.main',
             }}
           />
-          <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#1A1817', fontSize: '0.8rem' }}>
+          <Typography variant="subtitle2" color="text.primary" sx={{ fontWeight: 600, fontSize: '0.8rem' }}>
             System Operational
           </Typography>
         </Stack>
-        <Typography variant="body2" sx={{ fontSize: '0.74rem', color: '#6E6A67', lineHeight: 1.4 }}>
+        <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.74rem', lineHeight: 1.4 }}>
           248 properties live-syncing across 14 regions.
         </Typography>
       </Box>

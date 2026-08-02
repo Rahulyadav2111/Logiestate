@@ -23,15 +23,15 @@ import ApartmentIcon from '@mui/icons-material/Apartment';
 const SearchContainer = styled(Box)(({ theme }) => ({
   position: 'relative',
   borderRadius: 24,
-  backgroundColor: '#F3F2EE',
+  backgroundColor: theme.palette.action.hover,
   border: '1px solid transparent',
   transition: 'all 0.2s ease',
   display: 'flex',
   alignItems: 'center',
   paddingRight: theme.spacing(1.5),
   '&:hover': {
-    backgroundColor: '#EBE9E4',
-    borderColor: 'rgba(0, 0, 0, 0.08)',
+    backgroundColor: theme.palette.action.selected,
+    borderColor: theme.palette.divider,
   },
   marginRight: theme.spacing(2),
   marginLeft: 0,
@@ -47,8 +47,8 @@ const SearchContainer = styled(Box)(({ theme }) => ({
 const MobileSearchContainer = styled(Box)(({ theme }) => ({
   position: 'relative',
   borderRadius: 20,
-  backgroundColor: '#F3F2EE',
-  border: '1px solid rgba(0, 0, 0, 0.08)',
+  backgroundColor: theme.palette.action.hover,
+  border: `1px solid ${theme.palette.divider}`,
   width: '100%',
   display: 'flex',
   alignItems: 'center',
@@ -63,11 +63,11 @@ const SearchIconWrapper = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  color: '#6E6A67',
+  color: theme.palette.text.secondary,
 }));
 
 const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: '#1A1817',
+  color: theme.palette.text.primary,
   width: '100%',
   '& .MuiInputBase-input': {
     padding: theme.spacing(1.1, 1.5, 1.1, 0),
@@ -94,8 +94,9 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
       sx={{
         backgroundColor: 'rgba(255, 255, 255, 0.94)',
         backdropFilter: 'blur(10px)',
-        color: '#1A1817',
-        borderBottom: '1px solid rgba(0, 0, 0, 0.06)',
+        color: 'text.primary',
+        borderBottom: 1,
+        borderColor: 'divider',
         zIndex: theme.zIndex.drawer + 1,
         width: '100%',
       }}
@@ -117,7 +118,7 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
               edge="start"
               onClick={onToggleSidebar}
               sx={{
-                color: '#1A1817',
+                color: 'text.primary',
                 p: { xs: 0.8, sm: 1 },
               }}
             >
@@ -140,11 +141,11 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
                 width: 34,
                 height: 34,
                 borderRadius: '8px',
-                backgroundColor: '#1A1817',
+                bgcolor: 'primary.main',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#FFFFFF',
+                color: 'primary.contrastText',
               }}
             >
               <ApartmentIcon sx={{ fontSize: 18 }} />
@@ -152,10 +153,10 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
             <Typography
               variant="h6"
               noWrap
+              color="text.primary"
               sx={{
                 fontWeight: 700,
                 letterSpacing: '-0.03em',
-                color: '#1A1817',
                 fontSize: { xs: '1.05rem', sm: '1.15rem' },
               }}
             >
@@ -189,8 +190,8 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
                   px: 0.8,
                   py: 0.3,
                   borderRadius: 1,
-                  backgroundColor: '#EBE9E4',
-                  color: '#6E6A67',
+                  bgcolor: 'action.selected',
+                  color: 'text.secondary',
                   fontSize: '0.7rem',
                   fontWeight: 600,
                   fontFamily: 'monospace',
@@ -209,8 +210,8 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
               onClick={handleToggleMobileSearch}
               aria-label="search"
               sx={{
-                color: mobileSearchOpen ? '#1A1817' : '#6E6A67',
-                backgroundColor: mobileSearchOpen ? '#F0EFEA' : 'transparent',
+                color: mobileSearchOpen ? 'text.primary' : 'text.secondary',
+                bgcolor: mobileSearchOpen ? 'action.hover' : 'transparent',
                 width: 38,
                 height: 38,
               }}
@@ -223,12 +224,12 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
             size="small"
             aria-label="notifications"
             sx={{
-              color: '#6E6A67',
+              color: 'text.secondary',
               width: { xs: 38, sm: 40 },
               height: { xs: 38, sm: 40 },
               '&:hover': {
-                backgroundColor: '#F3F2EE',
-                color: '#1A1817',
+                bgcolor: 'action.hover',
+                color: 'text.primary',
               },
             }}
           >
@@ -236,8 +237,8 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
               badgeContent={3}
               sx={{
                 '& .MuiBadge-badge': {
-                  backgroundColor: '#1A1817',
-                  color: '#FFFFFF',
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
                   fontWeight: 600,
                   fontSize: '0.65rem',
                   minWidth: 16,
@@ -261,7 +262,7 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
               cursor: 'pointer',
               transition: 'background-color 0.15s ease',
               '&:hover': {
-                backgroundColor: '#F3F2EE',
+                bgcolor: 'action.hover',
               },
             }}
           >
@@ -271,9 +272,8 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
               variant="dot"
               sx={{
                 '& .MuiBadge-badge': {
-                  backgroundColor: '#44b700',
-                  color: '#44b700',
-                  boxShadow: '0 0 0 2px #FFFFFF',
+                  bgcolor: 'success.main',
+                  color: 'success.main',
                   width: 10,
                   height: 10,
                   borderRadius: '50%',
@@ -286,18 +286,19 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
                 sx={{
                   width: { xs: 34, sm: 36 },
                   height: { xs: 34, sm: 36 },
-                  border: '1px solid rgba(0, 0, 0, 0.08)',
+                  border: 1,
+                  borderColor: 'divider',
                 }}
               />
             </Badge>
             <Box sx={{ display: { xs: 'none', md: 'block' }, textAlign: 'left' }}>
               <Typography
                 variant="subtitle2"
+                color="text.primary"
                 sx={{
                   fontWeight: 600,
                   fontSize: '0.84rem',
                   lineHeight: 1.2,
-                  color: '#1A1817',
                 }}
               >
                 Alex Driver
@@ -313,17 +314,18 @@ const Navbar = ({ onToggleSidebar, drawerWidth = 250 }) => {
             sx={{
               px: 2,
               py: 1.2,
-              backgroundColor: '#FFFFFF',
-              borderTop: '1px solid rgba(0, 0, 0, 0.06)',
+              bgcolor: 'background.paper',
+              borderTop: 1,
+              borderColor: 'divider',
             }}
           >
             <MobileSearchContainer>
-              <SearchIcon sx={{ color: '#6E6A67', mr: 1, fontSize: 18 }} />
+              <SearchIcon sx={{ color: 'text.secondary', mr: 1, fontSize: 18 }} />
               <InputBase
                 placeholder="Search properties, shipments, drivers..."
                 fullWidth
                 autoFocus={mobileSearchOpen}
-                sx={{ fontSize: '0.875rem', color: '#1A1817', fontWeight: 500 }}
+                sx={{ fontSize: '0.875rem', color: 'text.primary', fontWeight: 500 }}
                 inputProps={{ 'aria-label': 'mobile search' }}
               />
             </MobileSearchContainer>
