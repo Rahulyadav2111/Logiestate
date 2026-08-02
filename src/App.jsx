@@ -46,6 +46,7 @@ import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import AddIcon from '@mui/icons-material/Add';
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
+import MenuIcon from '@mui/icons-material/Menu';
 import theme from './theme/theme';
 import {
   navigationItems,
@@ -75,6 +76,74 @@ const ICON_MAP = {
  */
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleDrawerToggle = () => {
+    setMobileOpen(!mobileOpen);
+  };
+
+  const drawerContent = (
+    <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', pt: { xs: 2, sm: 8 } }}>
+      <List sx={{ px: 2, pt: 1 }}>
+        {navigationItems.map((item) => {
+          const selected = activeTab === item.id;
+          return (
+            <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
+              <ListItemButton
+                selected={selected}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileOpen(false);
+                }}
+                sx={{
+                  borderRadius: 2,
+                  py: 1.2,
+                  px: 2,
+                  color: selected ? 'primary.main' : 'text.secondary',
+                  bgcolor: selected ? 'action.selected' : 'transparent',
+                  '&:hover': {
+                    bgcolor: 'action.hover',
+                    color: 'text.primary',
+                  },
+                }}
+              >
+                <ListItemIcon
+                  sx={{
+                    minWidth: 36,
+                    color: selected ? 'primary.main' : 'text.secondary',
+                  }}
+                >
+                  {ICON_MAP[item.iconName] || <DashboardIcon />}
+                </ListItemIcon>
+                <ListItemText
+                  primary={item.label}
+                  primaryTypographyProps={{
+                    fontWeight: selected ? 700 : 500,
+                    fontSize: '0.88rem',
+                  }}
+                />
+              </ListItemButton>
+            </ListItem>
+          );
+        })}
+      </List>
+
+      <Box sx={{ p: 2, m: 2, border: 1, borderColor: 'divider', borderRadius: 2, bgcolor: 'background.default' }}>
+        <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
+          <Chip label="Operational" color="success" size="small" sx={{ fontWeight: 700, height: 20 }} />
+          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+            v2.4.0
+          </Typography>
+        </Stack>
+        <Typography variant="body2" color="text.primary" sx={{ fontWeight: 700 }}>
+          Real Estate Logistics SaaS
+        </Typography>
+        <Typography variant="caption" color="text.secondary">
+          100% Material-UI Architecture
+        </Typography>
+      </Box>
+    </Box>
+  );
 
   return (
     <ThemeProvider theme={theme}>
@@ -94,6 +163,15 @@ function App() {
         >
           <Toolbar sx={{ justifyContent: 'space-between', px: { xs: 2, sm: 3 } }}>
             <Stack direction="row" spacing={1.5} alignItems="center">
+              <IconButton
+                color="inherit"
+                aria-label="open drawer"
+                edge="start"
+                onClick={handleDrawerToggle}
+                sx={{ mr: 1, display: { sm: 'none' } }}
+              >
+                <MenuIcon />
+              </IconButton>
               <LocalShippingIcon color="primary" sx={{ fontSize: 26 }} />
               <Typography variant="h6" color="text.primary" sx={{ fontWeight: 800, letterSpacing: '-0.025em' }}>
                 LogiEstate
@@ -125,10 +203,31 @@ function App() {
           </Toolbar>
         </AppBar>
 
-        {/* Sidebar Drawer */}
+        {/* Mobile Temporary Drawer */}
+        <Drawer
+          variant="temporary"
+          open={mobileOpen}
+          onClose={handleDrawerToggle}
+          ModalProps={{
+            keepMounted: true, // Better open performance on mobile.
+          }}
+          sx={{
+            display: { xs: 'block', sm: 'none' },
+            '& .MuiDrawer-paper': {
+              boxSizing: 'border-box',
+              width: 260,
+              bgcolor: 'background.paper',
+            },
+          }}
+        >
+          {drawerContent}
+        </Drawer>
+
+        {/* Desktop Permanent Drawer */}
         <Drawer
           variant="permanent"
           sx={{
+            display: { xs: 'none', sm: 'block' },
             width: 260,
             flexShrink: 0,
             '& .MuiDrawer-paper': {
@@ -138,67 +237,11 @@ function App() {
               borderColor: 'divider',
               bgcolor: 'background.paper',
               pt: 8,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
             },
           }}
+          open
         >
-          <List sx={{ px: 2, pt: 2.5 }}>
-            {navigationItems.map((item) => {
-              const selected = activeTab === item.id;
-              return (
-                <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
-                  <ListItemButton
-                    selected={selected}
-                    onClick={() => setActiveTab(item.id)}
-                    sx={{
-                      borderRadius: 2,
-                      py: 1.2,
-                      px: 2,
-                      color: selected ? 'primary.main' : 'text.secondary',
-                      bgcolor: selected ? 'action.selected' : 'transparent',
-                      '&:hover': {
-                        bgcolor: 'action.hover',
-                        color: 'text.primary',
-                      },
-                    }}
-                  >
-                    <ListItemIcon
-                      sx={{
-                        minWidth: 36,
-                        color: selected ? 'primary.main' : 'text.secondary',
-                      }}
-                    >
-                      {ICON_MAP[item.iconName] || <DashboardIcon />}
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={item.label}
-                      primaryTypographyProps={{
-                        fontWeight: selected ? 700 : 500,
-                        fontSize: '0.88rem',
-                      }}
-                    />
-                  </ListItemButton>
-                </ListItem>
-              );
-            })}
-          </List>
-
-          <Box sx={{ p: 2, m: 2, border: 1, borderColor: 'divider', borderRadius: 2, bgcolor: 'background.default' }}>
-            <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
-              <Chip label="Operational" color="success" size="small" sx={{ fontWeight: 700, height: 20 }} />
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-                v2.4.0
-              </Typography>
-            </Stack>
-            <Typography variant="body2" color="text.primary" sx={{ fontWeight: 700 }}>
-              Real Estate Logistics SaaS
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              100% Material-UI Architecture
-            </Typography>
-          </Box>
+          {drawerContent}
         </Drawer>
 
         {/* Main Content Area */}
@@ -208,6 +251,7 @@ function App() {
             flexGrow: 1,
             p: { xs: 2.5, sm: 3.5, md: 4 },
             mt: 8,
+            width: { xs: '100%', sm: 'calc(100% - 260px)' },
             minWidth: 0,
             overflowX: 'hidden',
           }}
