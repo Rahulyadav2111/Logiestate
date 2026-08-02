@@ -20,7 +20,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
 import ApartmentIcon from '@mui/icons-material/Apartment';
 
-const SearchContainer = styled('div')(({ theme }) => ({
+const SearchContainer = styled(Box)(({ theme }) => ({
   position: 'relative',
   borderRadius: 24,
   backgroundColor: '#F3F2EE',
@@ -44,7 +44,7 @@ const SearchContainer = styled('div')(({ theme }) => ({
   },
 }));
 
-const MobileSearchContainer = styled('div')(({ theme }) => ({
+const MobileSearchContainer = styled(Box)(({ theme }) => ({
   position: 'relative',
   borderRadius: 20,
   backgroundColor: '#F3F2EE',
@@ -55,7 +55,7 @@ const MobileSearchContainer = styled('div')(({ theme }) => ({
   padding: theme.spacing(0.5, 1.5),
 }));
 
-const SearchIconWrapper = styled('div')(({ theme }) => ({
+const SearchIconWrapper = styled(Box)(({ theme }) => ({
   padding: theme.spacing(0, 2),
   height: '100%',
   position: 'absolute',

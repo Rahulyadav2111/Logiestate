@@ -81,6 +81,40 @@ const theme = createTheme({
     },
   },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        '*': {
+          boxSizing: 'border-box',
+          margin: 0,
+          padding: 0,
+        },
+        'html, body, #root': {
+          minHeight: '100vh',
+          width: '100%',
+          margin: 0,
+          padding: 0,
+          fontFamily: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`,
+          backgroundColor: '#F7F6F4',
+          color: '#1A1817',
+          WebkitFontSmoothing: 'antialiased',
+          MozOsxFontSmoothing: 'grayscale',
+        },
+        '::-webkit-scrollbar': {
+          width: '8px',
+          height: '8px',
+        },
+        '::-webkit-scrollbar-track': {
+          background: '#F7F6F4',
+        },
+        '::-webkit-scrollbar-thumb': {
+          background: '#D5D1CA',
+          borderRadius: '4px',
+        },
+        '::-webkit-scrollbar-thumb:hover': {
+          background: '#B8B3AC',
+        },
+      },
+    },
     MuiCard: {
       styleOverrides: {
         root: {
